@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jo-Mari Afrika</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+    color: #f5f5f5;
+    text-align: center;
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+.container {
+    position: relative;
+    top: 20vh;
+    padding: 30px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 2px;
+    color: gold;
+}
+
+p {
+    font-size: 20px;
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.7;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 18px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background-color: gold;
+    color: black;
+    transition: 0.4s;
+}
+
+button:hover {
+    background-color: #d4af37;
+    transform: scale(1.08);
+}
+
+.signature {
+    margin-top: 50px;
+    font-style: italic;
+    font-size: 18px;
+    color: #d4af37;
+}
+
+/* Romance Animation */
+.romance {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+    <h1>Jo-Mari Afrika 👑</h1>
+
+    <p>
+        From this day forward, you are my Valentine.
+    </p>
+
+    <p>
+        You are elegance in its purest form.  
+        You are grace wrapped in beauty.  
+        You are softness, strength, and serenity all in one.
+    </p>
+
+    <p>
+        You are not just admired… you are cherished.  
+        Not just desired… but deeply valued.  
+        In my eyes, you are royalty — a true princess.
+    </p>
+
+    <p>
+        And from today onward, you carry the title that belongs only to you —
+        My Valentine.
+    </p>
+
+    <button onclick="acknowledge()">Acknowledge</button>
+
+    <div class="signature">
+        Signed with devotion,<br>
+        — YOUR NAME HERE
+    </div>
+</div>
+
+<div class="romance" id="romance"></div>
+
+<script>
+function acknowledge() {
+
+    // Change background to romantic red
+    document.body.style.background = "linear-gradient(135deg, #2b0000, #7a0000)";
+
+    // Show floating roses & hearts
+    const romance = document.getElementById("romance");
+
+    for (let i = 0; i < 50; i++) {
+        let element = document.createElement("div");
+        element.classList.add("floating");
+        element.style.left = Math.random() * 100 + "vw";
+        element.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        element.innerHTML = Math.random() > 0.5 ? "❤️" : "🌹";
+        romance.appendChild(element);
+    }
+
+    // Change content to royal confirmation
+    document.getElementById("content").innerHTML = `
+        <h1 style="color: gold;">Queen of My Heart 👑</h1>
+        <p>
+            You are the ruler of my heart,  
+            the peace in my chaos,  
+            and the love that makes life extraordinary.
+        </p>
+        <p style="font-size: 22px; color: gold;">
+            My Valentine. My Queen. My Forever.
+        </p>
+        <div class="signature">
+            Eternally Yours,<br>
+            — KIAYLE, Your Man.
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
